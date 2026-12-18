@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تراثنا يُعزف</title>
+<meta name="description" content="منصة مدرسية لتعلّم الدربكة والعود والشبابة، وقراءة الأغاني الفلسطينية، وتوثيق أغاني الكبار، والتعرّف إلى أرغن كنيسة المهد.">
+<meta name="theme-color" content="#8f1d1c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥁</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#learn">انتقلي إلى المحتوى</a>
+
+<header class="topbar">
+  <a class="brand" href="#top">تراثنا يُعزف</a>
+  <div class="level-switch" role="group" aria-label="المستوى">
+    <button type="button" data-level="young">صغار</button>
+    <button type="button" data-level="old">كبار</button>
+  </div>
+  <div class="points" title="نقاطك">⭐ <span id="pointsVal">٠</span></div>
+</header>
+<div class="tatreez" aria-hidden="true"></div>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <h1>نعزفُ تراثنا كي لا يغيب</h1>
+    <p class="lead">تعلّمي الدربكة والعود والشبابة على الشاشة، واقرئي الأغاني الفلسطينية، ووثّقي أغنية تحفظها جدّتك قبل أن تُنسى، وتعرّفي إلى أرغن كنيسة المهد، أقدم أرغن في العالم المسيحي.</p>
+    <p class="stats">في أرشيف مدرستنا <strong id="statSongs">٠</strong> أغنية موثّقة و<strong id="statRecs">٠</strong> تسجيل للطلاب.</p>
+    <button type="button" class="organ-promo" data-goto="organ">
+      <strong>⛪ أرغن كنيسة المهد</strong>
+      <span>دُفن ثمانية قرون ثم عاد يعزف. اعزفي على أنابيبه وخوضي ٤ تحديات لتفتحي شارته.</span>
+    </button>
+  </section>
+
+  <!-- Journey -->
+  <section id="learn" class="journey">
+    <div class="journey-head">
+      <h2>رحلة التراث</h2>
+      <div class="rank">رتبتك: <strong id="rankName"></strong>
+        <div class="rank-bar" aria-hidden="true"><span id="rankBar"></span></div>
+        <small id="rankNext"></small>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="محطات الرحلة">
+      <button role="tab" type="button" data-tab="drum">🥁 دربكة</button>
+      <button role="tab" type="button" data-tab="melody">🎶 عود</button>
+      <button role="tab" type="button" data-tab="ear">👂 أذن</button>
+      <button role="tab" type="button" data-tab="read">📖 قراءة</button>
+      <button role="tab" type="button" data-tab="vocab">🧠 مفردات</button>
+      <button role="tab" type="button" data-tab="voice">🎤 صوتك</button>
+      <button role="tab" type="button" data-tab="doc">📜 توثيق</button>
+      <button role="tab" type="button" data-tab="organ">⛪ أرغن</button>
+    </div>
+
+    <!-- Drum -->
+    <div class="panel" id="panel-drum" role="tabpanel">
+      <div class="row wrap">
+        <label>الإيقاع <select id="drumRhythm"></select></label>
+        <label class="grow">السرعة <input type="range" id="drumBpm" min="50" max="140" step="2"> <output id="drumBpmVal"></output></label>
+      </div>
+      <p id="drumDesc" class="desc"></p>
+      <div id="drumGrid" class="beat-grid" dir="ltr"></div>
+      <div class="count" id="drumCount" aria-live="polite"></div>
+      <div class="pads" dir="ltr">
+        <button type="button" class="pad dum" id="padDum" aria-label="دُم"><span class="pad-name">دُم</span><kbd>F</kbd></button>
+        <button type="button" class="pad tak" id="padTak" aria-label="تَك"><span class="pad-name">تَك</span><kbd>J</kbd></button>
+      </div>
+      <div class="controls">
+        <button type="button" class="btn" id="drumListen">▶ استمعي</button>
+        <button type="button" class="btn primary" id="drumPlay">🎯 العبي مع الإيقاع</button>
+        <button type="button" class="btn ghost" id="drumStop">■ إيقاف</button>
+      </div>
+      <div class="feedback" id="drumFeedback" aria-live="polite"></div>
+      <div class="result" id="drumResult"></div>
+      <p class="hint">الحروف تعمل مع الكيبورد العربي أيضًا، ويمكنك اللمس أو الماوس. مقاطع التدريب هنا لتعلّم المقام والإيقاع، وتُستبدل بألحان موثّقة بعد مراجعة معلم الموسيقى.</p>
+    </div>
+
+    <!-- Melody -->
+    <div class="panel" id="panel-melody" role="tabpanel" hidden>
+      <div class="row wrap">
+        <div class="seg" role="group" aria-label="الآلة">
+          <button type="button" data-inst="oud">🎶 عود</button>
+          <button type="button" data-inst="shababa">🪈 شبابة</button>
+        </div>
+        <label>المقام <select id="melMaqam"></select></label>
+        <label>المقطع <select id="melPhrase"></select></label>
+      </div>
+      <p class="desc" id="melDesc"></p>
+      <div class="keys" id="melKeys" dir="ltr"></div>
+      <div class="seq" id="melSeq" dir="ltr" aria-hidden="true"></div>
+      <div class="controls">
+        <button type="button" class="btn" id="melListen">▶ استمعي للمقطع</button>
+        <button type="button" class="btn primary" id="melPlay">🎯 اعزفي المقطع</button>
+        <button type="button" class="btn ghost" id="melStop">■ إيقاف</button>
+      </div>
+      <div class="feedback" id="melFeedback" aria-live="polite"></div>
+      <div class="result" id="melResult"></div>
+      <p class="hint">اضغطي الأزرار أو الأرقام ١–٨ على الكيبورد. المقاطع تدريبية لتعلّم المقام، وتُستبدل بألحان موثّقة بعد مراجعة معلم الموسيقى.</p>
+    </div>
+
+    <!-- Ear -->
+    <div class="panel" id="panel-ear" role="tabpanel" hidden>
+      <h2>👂 درّبي أذنك</h2>
+      <p class="desc" id="earIntro"></p>
+      <div class="ear-box">
+        <p class="ear-q" id="earQ">اضغطي «ابدئي» لتسمعي السؤال الأول.</p>
+        <div class="ear-answers" id="earAnswers"></div>
+        <div class="feedback" id="earFeedback" aria-live="polite"></div>
+      </div>
+      <div class="controls">
+        <button type="button" class="btn primary" id="earStart">▶ ابدئي جولة</button>
+        <button type="button" class="btn" id="earReplay" disabled>🔁 أعيدي السماع</button>
+        <button type="button" class="btn" id="earNext" disabled>التالي ←</button>
+      </div>
+      <div class="result" id="earResult"></div>
+    </div>
+
+    <!-- Read -->
+    <div class="panel" id="panel-read" role="tabpanel" hidden>
+      <h2>اختاري أغنية</h2>
+      <p class="desc">الصغار يقرؤون النصف الأول، والكبار الأغنية كاملة.</p>
+      <div class="song-list" id="songList"></div>
+
+      <details class="box" id="songEditor">
+        <summary>✏️ إضافة الكلمات وشرح المفردات</summary>
+        <label class="block">عنوان الأغنية <input type="text" id="edTitle" maxlength="80"></label>
+        <label class="block">كلمات الأغنية، كل سطر في سطر:
+          <textarea id="edLyrics" rows="6"></textarea></label>
+        <label class="block">شرح المفردات، كل سطر: كلمة: شرحها
+          <textarea id="edVocab" rows="5" placeholder="الغربة: العيش بعيدًا عن الوطن"></textarea></label>
+        <div class="controls">
+          <button type="button" class="btn primary" id="edSave">حفظ</button>
+          <button type="button" class="btn ghost danger" id="edDelete">حذف الأغنية</button>
+        </div>
+      </details>
+
+      <details class="box" id="songCardBox">
+        <summary>📚 بطاقة الأغنية: المصدر والمعلومات</summary>
+        <label class="block">المصدر أو الراوي <input type="text" id="cardSource"></label>
+        <label class="block">المنطقة <input type="text" id="cardRegion"></label>
+        <label class="block">المناسبة <input type="text" id="cardOccasion"></label>
+        <label class="block">رابط المصدر (إن وُجد) <input type="url" id="cardUrl" dir="ltr"></label>
+        <label class="block">ملاحظات <textarea id="cardNotes" rows="3"></textarea></label>
+        <label class="check"><input type="checkbox" id="cardReviewed"> تمت مراجعة المحتوى مع مختص أو مصدر موثوق</label>
+        <div class="controls"><button type="button" class="btn primary" id="cardSave">حفظ البطاقة</button></div>
+      </details>
+
+      <div class="read-meta" id="readMeta"></div>
+      <div class="lyrics" id="readLyrics"></div>
+      <div class="meaning" id="readMeaning" aria-live="polite"></div>
+
+      <div class="row wrap">
+        <label class="grow">السرعة <input type="range" id="readBpm" min="40" max="130" step="2"> <output id="readBpmVal"></output></label>
+        <label class="check"><input type="checkbox" id="readRhythm"> اقرئي مع إيقاع المقسوم</label>
+      </div>
+      <div class="controls">
+        <button type="button" class="btn primary" id="readStart">▶ ابدئي القراءة</button>
+      </div>
+    </div>
+
+    <!-- Vocab -->
+    <div class="panel" id="panel-vocab" role="tabpanel" hidden>
+      <h2>🧠 مفردات أغانينا</h2>
+      <p class="desc">ما معنى الكلمة؟ الأسئلة مأخوذة من شرح المفردات في الأغاني.</p>
+      <div class="ear-box">
+        <p class="ear-q" id="vqQ">اضغطي «ابدئي» لتبدأ الأسئلة.</p>
+        <div class="ear-answers column" id="vqAnswers"></div>
+        <div class="feedback" id="vqFeedback" aria-live="polite"></div>
+      </div>
+      <div class="controls">
+        <button type="button" class="btn primary" id="vqStart">▶ ابدئي</button>
+        <button type="button" class="btn" id="vqNext" disabled>التالي ←</button>
+      </div>
+      <div class="result" id="vqResult"></div>
+      <details class="box">
+        <summary>📒 قاموس الأغاني</summary>
+        <dl class="glossary" id="glossary"></dl>
+      </details>
+    </div>
+
+    <!-- Voice -->
+    <div class="panel" id="panel-voice" role="tabpanel" hidden>
+      <h2>🎤 صوتك</h2>
+      <p class="desc">غنّي أو اقرئي الأغنية وسجّلي صوتك. الكلمات تتحرك معك بسرعة القراءة.</p>
+      <label>الأغنية <select id="voiceSong"></select></label>
+      <label class="check"><input type="checkbox" id="voiceConsent"> أوافق (أنا أو وليّ الأمر/المعلمة) على التسجيل، ويبقى على هذا الجهاز فقط.</label>
+      <div class="rec-bar">
+        <button type="button" class="btn rec" id="voiceRec" disabled>● ابدئي التسجيل</button>
+        <span class="rec-time" id="voiceTime"></span>
+      </div>
+      <p class="hint" id="voiceSupport"></p>
+      <div class="lyrics small" id="voiceLyrics"></div>
+      <h3>تسجيلاتي</h3>
+      <ul class="rec-list" id="recList"></ul>
+    </div>
+
+    <!-- Documentation -->
+    <div class="panel" id="panel-doc" role="tabpanel" hidden>
+      <h2>وثّقي أغنية من جدّتك أو جدّك</h2>
+      <p class="desc">كثير من أغانينا لم تُكتب قط، وتعيش في ذاكرة كبارنا. اسأليهم، سجّلي صوتهم بإذنهم، وأضيفي الأغنية إلى أرشيف مدرستنا.</p>
+      <form id="docForm" class="doc-form" autocomplete="off">
+        <label class="block">عنوان الأغنية أو مطلعها * <input type="text" id="docTitle" required maxlength="120"></label>
+        <div class="row wrap">
+          <label class="grow">اسم الراوي (اختياري) <input type="text" id="docNarrator" maxlength="80"></label>
+          <label>صلة القرابة
+            <select id="docRelation">
+              <option>جدّة</option><option>جدّ</option><option>قريب/ة</option><option>جار/ة</option><option>آخر</option>
+            </select></label>
+        </div>
+        <div class="row wrap">
+          <label class="grow">البلدة أو القرية الأصلية <input type="text" id="docTown" maxlength="80"></label>
+          <label class="grow">المناسبة <input type="text" id="docOccasion" placeholder="عرس، حصاد، تهليلة..." maxlength="80"></label>
+        </div>
+        <label class="block">الكلمات كما سمعتِها <textarea id="docLyrics" rows="6"></textarea></label>
+        <label class="block">ملاحظات (معاني الكلمات، قصة الأغنية...) <textarea id="docNotes" rows="3"></textarea></label>
+        <label class="block">اسم الطالبة/الطالب الموثِّق <input type="text" id="docStudent" maxlength="80"></label>
+        <label class="check"><input type="checkbox" id="docConsent"> الراوي (أو وليّ الأمر) وافق على التسجيل وحفظه في الأرشيف.</label>
+        <div class="rec-bar">
+          <button type="button" class="btn rec" id="docRec" disabled>● سجّلي صوت الراوي</button>
+          <span class="rec-time" id="docTime"></span>
+        </div>
+        <div id="docPreview"></div>
+        <div class="controls"><button type="submit" class="btn primary">📜 احفظي في الأرشيف</button></div>
+      </form>
+
+      <h3>أرشيف المدرسة</h3>
+      <div class="controls">
+        <button type="button" class="btn ghost" id="docExport">⬇ تصدير الأرشيف</button>
+        <label class="btn ghost file-btn">⬆ استيراد أرشيف <input type="file" id="docImport" accept="application/json,.json" hidden></label>
+      </div>
+      <p class="hint">التصدير ينشئ ملفًا واحدًا فيه الأغاني والتسجيلات، لتجمعه المعلمة من أجهزة الطلاب.</p>
+      <div class="archive" id="archiveList"></div>
+    </div>
+
+    <!-- Organ -->
+    <div class="panel" id="panel-organ" role="tabpanel" hidden>
+      <h2>أرغن كنيسة المهد</h2>
+      <p class="desc">دُفن على أمل أن يُعزف يومًا. هذه أنابيب أرغن صُنع في القرن الحادي عشر وصدح في كنيسة المهد ببيت لحم، ثم صمت قرابة ثمانية قرون. المسي أي أنبوب أو اضغطي ١–٨ لتسمعي نغمته.</p>
+      <div class="organ" id="organPipes" dir="ltr"></div>
+      <p class="organ-note" id="organNote" aria-live="polite">&nbsp;</p>
+      <p class="hint">الصوت هنا محاكاة. الأنابيب الأصلية عُزف عليها في القدس يوم ٩ أيلول ٢٠٢٥.</p>
+
+      <div class="box challenges">
+        <h3>🏆 تحديات الأرغن</h3>
+        <p id="chCount"></p>
+        <p class="desc" id="chHelp">اختاري تحدّيًا للبدء. كل تحدٍّ يعطيك نقاطًا، وإتمام الأربعة يفتح شارة «حارس أرغن المهد».</p>
+        <div class="ch-list" id="chList"></div>
+        <div class="feedback" id="chFeedback" aria-live="polite"></div>
+      </div>
+
+      <div class="timeline">
+        <div class="century">القرن <strong id="tlCentury">١١</strong></div>
+        <div class="tl-track" id="tlTrack" role="tablist" aria-label="قصة الأرغن"></div>
+        <article class="tl-card" id="tlCard"></article>
+      </div>
+
+      <div class="box physics">
+        <h3>كلما قصر الأنبوب علا الصوت</h3>
+        <p>نغمة الأنبوب يحدّدها طوله. حرّكي المنزلق وراقبي كيف تتغير النغمة. هكذا حسب الباحث نغمة كل أنبوب أصلي، اعتمادًا على قياساته ونصوص العصر الوسيط.</p>
+        <div class="physics-row">
+          <div class="pipe-demo" aria-hidden="true"><span id="pipeDemo"></span></div>
+          <div class="grow">
+            <label class="block">طول الأنبوب: <output id="pipeLenVal"></output>
+              <input type="range" id="pipeLen" min="40" max="240" step="1" value="117"></label>
+            <p class="pipe-read" id="pipeRead"></p>
+            <button type="button" class="btn" id="pipePlay">🔊 اسمعي الأنبوب</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="facts">
+        <div class="fact"><strong>الأقدم في العالم المسيحي</strong> وصفه من درسوه بأنه أقدم أرغن معروف في العالم المسيحي.</div>
+        <div class="fact"><strong>نقوش ما زالت ظاهرة</strong> بعض الأنابيب يحمل علامات موسيقية ورسومًا إرشادية خطّها صانعه.</div>
+        <div class="fact"><strong>يسدّ فجوة ثلاثة قرون</strong> يملأ فراغًا في معرفتنا بتاريخ الأرغن امتد أكثر من ثلاثة قرون.</div>
+        <div class="fact"><strong>الأنبوب شبابة كبيرة</strong> مثل الشبابة التي تعلّمتِ العزف عليها، يحدّد طول عمود الهواء النغمة: كلما قصر علا الصوت.</div>
+      </div>
+      <p class="hint">المصادر: تقارير عن الاكتشاف في Times of Israel وCatholic News Service وThe Diapason وAleteia. راجعي التفاصيل التاريخية مع المتحف أو معلم الموسيقى قبل الاستشهاد بها رسميًا.</p>
+    </div>
+  </section>
+
+  <!-- Passport -->
+  <section id="passport" class="passport">
+    <h2>جواز التراث</h2>
+    <div class="badges" id="badges"></div>
+    <p class="stations" id="stations"></p>
+    <p class="hint">كل شارة تُفتح حين تعزفين أو تقرئين أو توثّقين جزءًا من تراثنا.</p>
+    <div class="cert-form" id="certForm">
+      <label>الاسم على الشهادة <input type="text" id="certName" maxlength="60"></label>
+      <button type="button" class="btn primary" id="certPrint" disabled>🖨 اطبعي الشهادة</button>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <h2>عن المشروع</h2>
+    <div class="cards3">
+      <div class="card"><strong>المشكلة</strong> مدارسنا تفتقر إلى الآلات التراثية، وأغاني كبارنا تُنسى قبل أن تُدوَّن.</div>
+      <div class="card"><strong>الحل</strong> منصة يعزف فيها الطالب على آلات افتراضية، ويقرأ الأغاني بإرشاد، ويوثّق أغنية من جدّته.</div>
+      <div class="card"><strong>ما الجديد</strong> تجمع التعليم والتوثيق في مكان واحد، وتعمل بلا آلات وبلا حسابات.</div>
+    </div>
+
+    <h3>كيف يعمل الموقع</h3>
+    <div class="cards2">
+      <div class="card"><strong>الصوت</strong> تُركَّب أصوات الدُم والتَك والعود والشبابة بالكود (Web Audio API) دون ملفات جاهزة.</div>
+      <div class="card"><strong>قياس الدقة</strong> يقارن وقت الضغط بوقت الضربة المطلوبة ضمن هامش خطأ: أوسع للصغار وأضيق للكبار.</div>
+      <div class="card"><strong>التسجيل</strong> يلتقط الميكروفون (MediaRecorder) بعد موافقة، ولا يُرسل شيئًا لأي خادم.</div>
+      <div class="card"><strong>الحفظ</strong> تُحفظ التسجيلات والنقاط على جهاز الطالب (IndexedDB وlocalStorage).</div>
+    </div>
+
+    <h3>الفرق بين المستويين</h3>
+    <p>الصغار: إيقاعات مبسّطة ومقطع لحني أقصر وقراءة نصف الأغنية بسرعة أبطأ وإرشاد دائم. الكبار: الإيقاع الكامل ومقطع أطول فيه قفزات وقراءة الأغنية كاملة وإرشاد عند الخطأ فقط.</p>
+
+    <h3>الخصوصية والسلامة</h3>
+    <p>موافقة قبل أي تسجيل، بلا إعلانات وبلا جمع بيانات، والتسجيلات تبقى على الجهاز.</p>
+
+    <details class="box" id="teamBox">
+      <summary>توثيق الفريق (يُحفظ على هذا الجهاز)</summary>
+      <label class="block">الفريق وتوزيع الأدوار <textarea data-team="roles" rows="3"></textarea></label>
+      <label class="block">كيف عمل الفريق على المشروع وما الذي نفّذه الطلاب بأنفسهم <textarea data-team="process" rows="3"></textarea></label>
+      <label class="block">سجل الاختبار مع الطلاب (ماذا لاحظتم؟ وماذا عدّلتم؟) <textarea data-team="tests" rows="4"></textarea></label>
+      <label class="block">المصادر والمراجع <textarea data-team="sources" rows="3"></textarea></label>
+      <p class="hint" id="teamSaved"></p>
+    </details>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="tatreez" aria-hidden="true"></div>
+  <p>تراثنا يُعزف — مشروع مدرسي. لا إعلانات ولا حسابات، وكل شيء يبقى على هذا الجهاز.</p>
+  <button type="button" class="btn ghost danger small" id="resetProgress">مسح النقاط والشارات</button>
+</footer>
+
+<div id="certificate" class="certificate" aria-hidden="true"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/util.js"></script>
+<script src="js/store.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/recorder.js"></script>
+<script src="js/drum.js"></script>
+<script src="js/melody.js"></script>
+<script src="js/ear.js"></script>
+<script src="js/songs.js"></script>
+<script src="js/archive.js"></script>
+<script src="js/organ.js"></script>
+<script src="js/passport.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
