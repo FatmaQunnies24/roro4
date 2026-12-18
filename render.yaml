@@ -1,0 +1,22 @@
+# Render Blueprint: static site, no server.
+# Only the site files are copied to dist/, so doc/ is never published.
+services:
+  - type: web
+    name: turathna-yuazaf
+    runtime: static
+    buildCommand: rm -rf dist && mkdir -p dist && cp -r index.html css js dist/
+    staticPublishPath: dist
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /*
+        name: Permissions-Policy
+        value: microphone=(self), camera=(), geolocation=()
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
