@@ -114,6 +114,7 @@ const Ear = (() => {
     els.q.textContent = 'انتهت الجولة.';
     const c = round.correct;
     els.result.replaceChildren(h('p', { class: 'big' }, `أجبتِ ${ar(c)} من ${ar(TOTAL)} إجابات صحيحة`));
+    Bus.emit('done', 'ear', { correct: c });
     if (c >= 4) {
       Progress.award('ear');
       Progress.once(`ear:${Store.s.level}`, 10);

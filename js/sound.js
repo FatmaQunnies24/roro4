@@ -224,11 +224,54 @@ const Sound = (() => {
     n.start(t); n.stop(t + 0.15);
   }
 
+  // Old church bell: inharmonic partials with long decay.
+  function bell(freq, t, dest, vol = 1) {
+    ensure(); t = t || ctx.currentTime; dest = dest || master;
+    [[0.5, 0.5], [1, 0.8], [1.19, 0.35], [1.56, 0.25], [2, 0.3], [2.74, 0.15], [3.76, 0.08]].forEach(([r, a]) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.frequency.value = freq * r;
+      env(g, t, 0.18 * a * vol, 0.005, 2.6 / Math.sqrt(r));
+      o.connect(g).connect(dest);
+      o.start(t); o.stop(t + 3);
+    });
+  }
+
+  // Held organ tone (drone). Returns {stop()}.
+  function sustain(freq, vol = 0.7) {
+    ensure();
+    const t = ctx.currentTime;
+    const out = ctx.createGain();
+    out.gain.setValueAtTime(0.0001, t);
+    out.gain.exponentialRampToValueAtTime(0.22 * vol, t + 0.3);
+    out.connect(master);
+    const oscs = [[1, 1], [2, 0.45], [3, 0.25], [4, 0.12]].map(([m, a]) => {
+      const o = ctx.createOscillator();
+      o.frequency.value = freq * m;
+      const g = ctx.createGain(); g.gain.value = a;
+      o.connect(g).connect(out);
+      o.start(t);
+      return o;
+    });
+    let stopped = false;
+    return {
+      stop() {
+        if (stopped) return;
+        stopped = true;
+        const n = ctx.currentTime;
+        out.gain.cancelScheduledValues(n);
+        out.gain.setValueAtTime(Math.max(out.gain.value, 0.0002), n);
+        out.gain.exponentialRampToValueAtTime(0.0001, n + 0.4);
+        oscs.forEach((o) => o.stop(n + 0.45));
+      },
+    };
+  }
+
   function instrument(name, freq, t, dur, dest, vol = 1) {
     if (name === 'oud') oud(freq, t, dest, vol);
     else if (name === 'shababa') shababa(freq, t, dur, dest, vol);
     else organ(freq, t, dur, dest, vol);
   }
 
-  return { ensure, now, bus, dum, tak, drum, click, oud, shababa, organ, instrument };
+  return { ensure, now, bus, dum, tak, drum, click, oud, shababa, organ, bell, sustain, instrument };
 })();

@@ -16,6 +16,10 @@ const Store = (() => {
     currentSong: 'zarif',
     team: {},
     certName: '',
+    name: '',
+    onboarded: false,
+    daily: {},         // 'YYYY-MM-DD' -> true
+    dailyCount: null,  // {day, n} for counted daily tasks
   });
 
   let s = defaults();
@@ -33,7 +37,10 @@ const Store = (() => {
     },
     onChange(fn) { listeners.push(fn); },
     resetProgress() {
-      const keep = { songs: s.songs, deletedSongs: s.deletedSongs, team: s.team, currentSong: s.currentSong, level: s.level };
+      const keep = {
+        songs: s.songs, deletedSongs: s.deletedSongs, team: s.team, currentSong: s.currentSong,
+        level: s.level, name: s.name, onboarded: s.onboarded, certName: s.certName,
+      };
       s = Object.assign(defaults(), keep);
       this.save();
     },

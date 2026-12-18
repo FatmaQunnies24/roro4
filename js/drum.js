@@ -179,6 +179,7 @@ const Drum = (() => {
     );
 
     Progress.reward(`drum:${els.sel.value}:${Store.s.level}`, stars, s.young ? 10 : 15);
+    Bus.emit('done', 'drum', { stars });
     if (stars > 0) Progress.award('drum');
     if (stars === 3) {
       Progress.award('stars3');

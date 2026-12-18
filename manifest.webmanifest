@@ -1,0 +1,15 @@
+{
+  "name": "تراثنا يُعزف",
+  "short_name": "تراثنا يُعزف",
+  "description": "تعلّم الدربكة والعود والشبابة، وقراءة الأغاني الفلسطينية، وتوثيق أغاني الكبار، واكتشاف أرغن كنيسة المهد.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./#/home",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6efdf",
+  "theme_color": "#8f1d1c",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

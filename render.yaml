@@ -4,10 +4,13 @@ services:
   - type: web
     name: turathna-yuazaf
     runtime: static
-    buildCommand: rm -rf dist && mkdir -p dist && cp -r index.html css js dist/
+    buildCommand: rm -rf dist && mkdir -p dist && cp -r index.html sw.js manifest.webmanifest icon.svg css js fonts dist/
     staticPublishPath: dist
     pullRequestPreviewsEnabled: false
     headers:
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
       - path: /*
         name: Permissions-Policy
         value: microphone=(self), camera=(), geolocation=()

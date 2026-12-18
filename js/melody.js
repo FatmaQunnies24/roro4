@@ -102,7 +102,7 @@ const Melody = (() => {
   }
 
   function listen() {
-    stop();
+    reset();
     Sound.ensure();
     bus = Sound.bus();
     const seq = phrase().seq;
@@ -118,7 +118,7 @@ const Melody = (() => {
   }
 
   function practice() {
-    stop();
+    reset();
     session = { seq: phrase().seq, pos: 0, mistakes: 0, hint: false };
     els.result.replaceChildren();
     say(isYoung() ? 'اعزفي النغمة المضيئة' : 'اعزفي المقطع من الذاكرة. سيظهر الإرشاد إن أخطأتِ.');
@@ -140,9 +140,10 @@ const Melody = (() => {
     Progress.reward(`melody:${els.maqam.value}:${els.phrase.value}:${Store.s.level}`, stars, isYoung() ? 8 : 12);
     Progress.award('oud');
     if (stars === 3 && !isYoung()) Progress.markOldThree('oud');
+    Bus.emit('done', 'melody', { stars });
   }
 
-  function stop() {
+  function reset() {
     timers.forEach(clearTimeout);
     timers = [];
     if (bus) { try { bus.disconnect(); } catch (e) { /* ignore */ } bus = null; }
@@ -161,7 +162,7 @@ const Melody = (() => {
   function setInst(name) {
     inst = name;
     $$('[data-inst]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.inst === name)));
-    stop();
+    reset();
     renderKeys();
   }
 
@@ -175,17 +176,51 @@ const Melody = (() => {
     els.result = $('#melResult');
 
     Object.entries(MAQAMAT).forEach(([id, m]) => els.maqam.append(h('option', { value: id }, m.name)));
-    els.maqam.addEventListener('change', () => { stop(); renderKeys(); });
-    els.phrase.addEventListener('change', () => { stop(); });
+    els.maqam.addEventListener('change', () => { reset(); renderKeys(); });
+    els.phrase.addEventListener('change', () => { reset(); });
     $$('[data-inst]').forEach((b) => b.addEventListener('click', () => setInst(b.dataset.inst)));
     $('#melListen').addEventListener('click', listen);
     $('#melPlay').addEventListener('click', practice);
-    $('#melStop').addEventListener('click', () => { stop(); say(''); });
+    $('#melStop').addEventListener('click', () => { reset(); say(''); });
 
     setInst('oud');
     renderPhrases();
-    Bus.on('level', () => { stop(); renderPhrases(); els.result.replaceChildren(); say(''); });
+    Bus.on('level', () => { reset(); renderPhrases(); els.result.replaceChildren(); say(''); });
   }
+
+  // Accompaniment: maqsum loop under free playing.
+  let beat = null;
+  function startBeat() {
+    stopBeat();
+    Sound.ensure();
+    const b = Sound.bus(0.55);
+    const pat = (isYoung() ? Drum.RHYTHMS.maqsum.young : Drum.RHYTHMS.maqsum.old).split('');
+    const step = 60 / (isYoung() ? 76 : 96) / 2;
+    let next = Sound.now() + 0.1;
+    let i = 0;
+    const timer = setInterval(() => {
+      while (next < Sound.now() + 0.3) {
+        const c = pat[i % pat.length];
+        if (c !== '.') Sound.drum(c, next, b, 0.6);
+        next += step;
+        i++;
+      }
+    }, 60);
+    beat = { b, timer };
+  }
+  function stopBeat() {
+    if (!beat) return;
+    clearInterval(beat.timer);
+    try { beat.b.disconnect(); } catch (e) { /* ignore */ }
+    beat = null;
+    const cb = $('#melBeat');
+    if (cb) cb.checked = false;
+  }
+  function stop() { reset(); stopBeat(); }
+  document.addEventListener('DOMContentLoaded', () => {
+    const cb = $('#melBeat');
+    if (cb) cb.addEventListener('change', () => (cb.checked ? startBeat() : stopBeat()));
+  });
 
   return { init, key, stop };
 })();

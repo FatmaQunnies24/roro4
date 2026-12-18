@@ -24,6 +24,13 @@ const Passport = (() => {
       h('span', { class: 'station-list' }, names.join(' · ')),
     );
     els.print.disabled = done < STATIONS.length;
+    const rl = $('#ranksList');
+    if (rl) {
+      const cur = Progress.rank().name;
+      rl.replaceChildren(...RANKS.map(([min, name]) => h('li', {
+        class: (Store.s.points >= min ? 'reached' : '') + (name === cur ? ' current' : ''),
+      }, h('strong', null, name), ` — من ${ar(min)} نقطة`)));
+    }
   }
 
   function printCert() {
